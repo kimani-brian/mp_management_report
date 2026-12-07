@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_management_report_line_list" model="ir.ui.view">
+        <field name="name">mp.management.report.line.list</field>
+        <field name="model">mp.management.report.line</field>
+        <field name="arch" type="xml">
+            <list string="Management Report Lines" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="section"/>
+                <field name="account_codes"/>
+                <field name="account_name_filter"/>
+                <field name="account_ids" widget="many2many_tags" optional="show"/>
+                <field name="always_show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="active" invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_management_report_line_form" model="ir.ui.view">
+        <field name="name">mp.management.report.line.form</field>
+        <field name="model">mp.management.report.line</field>
+        <field name="arch" type="xml">
+            <form string="Management Report Line">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="section"/>
+                            <field name="sequence"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="account_codes"/>
+                            <field name="account_name_filter"/>
+                            <field name="always_show"/>
+                        </group>
+                    </group>
+                    <group string="Explicit Accounts">
+                        <field name="account_ids" widget="many2many_tags" nolabel="1"/>
+                    </group>
+                    <group>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_management_report_line_search" model="ir.ui.view">
+        <field name="name">mp.management.report.line.search</field>
+        <field name="model">mp.management.report.line</field>
+        <field name="arch" type="xml">
+            <search string="Management Report Lines">
+                <field name="name"/>
+                <field name="section"/>
+                <field name="account_codes"/>
+                <filter name="filter_expenses" string="Expenses" domain="[('section', '=', 'expenses')]"/>
+                <filter name="filter_collections" string="Collections" domain="[('section', '=', 'collections')]"/>
+                <separator/>
+                <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_management_report_line" model="ir.actions.act_window">
+        <field name="name">Management Report Lines</field>
+        <field name="res_model">mp.management.report.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_management_report_line_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Configure the lines that appear in the Management Report
+            </p>
+            <p>
+                Map each legacy report line to one or more Odoo account codes.
+                If the codes do not exist in a company, the account name filter is used as a fallback.
+            </p>
+        </field>
+    </record>
+
+</odoo>

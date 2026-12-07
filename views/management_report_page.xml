@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_page" name="Management Report">
+        <html>
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <title>Management Report</title>
+                <style>
+                    * { box-sizing: border-box; }
+                    body {
+                        margin: 0;
+                        padding: 0;
+                        background: #f4f6f8;
+                        color: #222;
+                        font-family: Arial, Helvetica, sans-serif;
+                        font-size: 13px;
+                    }
+                    .mr-layout { display: flex; min-height: 100vh; }
+                    .mr-sidebar {
+                        width: 235px;
+                        min-width: 235px;
+                        background: #ffffff;
+                        border-right: 1px solid #d9dee3;
+                        padding: 22px 18px;
+                    }
+                    .mr-sidebar h1 {
+                        font-size: 21px;
+                        font-weight: 400;
+                        margin: 0 0 3px 0;
+                        color: #222;
+                    }
+                    .mr-created { font-size: 11px; color: #777; margin-bottom: 18px; }
+                    .mr-sidebar label { display: block; font-size: 12px; color: #555; margin-bottom: 4px; }
+                    .mr-sidebar select {
+                        width: 100%;
+                        padding: 5px 6px;
+                        border: 1px solid #b9c2cc;
+                        border-radius: 3px;
+                        font-size: 13px;
+                        background: #fff;
+                    }
+                    .mr-check { display: flex; align-items: center; gap: 6px; margin: 10px 0 12px; font-size: 12px; color: #555; }
+                    .mr-btn {
+                        display: block;
+                        width: 100%;
+                        text-align: center;
+                        text-decoration: none;
+                        border: 0;
+                        border-radius: 3px;
+                        padding: 9px 10px;
+                        font-size: 13px;
+                        font-weight: bold;
+                        cursor: pointer;
+                        margin-bottom: 10px;
+                    }
+                    .mr-btn-load { background: #5dade2; color: #fff; }
+                    .mr-btn-excel { background: #27ae60; color: #fff; }
+                    .mr-btn-pdf { background: #e67e22; color: #fff; }
+                    .mr-btn:hover { opacity: 0.92; }
+                    .mr-hint { font-size: 11px; color: #888; line-height: 1.4; margin-top: 12px; }
+                    .mr-content { flex: 1; padding: 18px 20px 30px; overflow: hidden; }
+                    .mr-top {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: flex-start;
+                        background: #fff;
+                        border: 1px solid #d9dee3;
+                        padding: 14px 18px;
+                        margin-bottom: 12px;
+                    }
+                    .mr-logo { max-height: 46px; max-width: 180px; margin-bottom: 6px; }
+                    .mr-company { font-size: 14px; font-weight: bold; }
+                    .mr-address { font-size: 11px; color: #555; line-height: 1.35; }
+                    .mr-title-block { text-align: right; }
+                    .mr-title-block h2 { margin: 0; font-size: 22px; color: #1B4F72; }
+                    .mr-period { font-size: 13px; font-weight: bold; color: #444; margin-top: 3px; }
+                    .mr-note { font-size: 11px; color: #777; margin-top: 3px; }
+                    .mr-heading {
+                        margin: 0 0 10px 0;
+                        font-size: 18px;
+                        font-weight: 700;
+                        letter-spacing: 0.2px;
+                        color: #1B4F72;
+                    }
+                    .mr-table-wrap {
+                        max-height: 78vh;
+                        overflow: auto;
+                        border: 1px solid #ccd3da;
+                        background: #fff;
+                    }
+                    table.mr-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+                    table.mr-table th, table.mr-table td {
+                        border: 1px solid #c7ced6;
+                        padding: 4px 6px;
+                        white-space: nowrap;
+                    }
+                    table.mr-table thead th {
+                        position: sticky;
+                        top: 0;
+                        z-index: 3;
+                        background: #2E86C1;
+                        color: #fff;
+                        font-size: 11px;
+                        text-align: center;
+                        font-weight: bold;
+                        padding: 7px 4px;
+                    }
+                    table.mr-table th.mr-label-head { text-align: left; width: 230px; }
+                    table.mr-table td.mr-label { text-align: left; width: 230px; font-size: 12px; }
+                    table.mr-table td.mr-amount { text-align: right; font-size: 12px; }
+                    table.mr-table td.mr-total-cell { text-align: right; font-size: 12px; font-weight: bold; }
+                    table.mr-table tr.mr-section td {
+                        background: #D5F5E3;
+                        font-weight: bold;
+                        font-size: 12px;
+                        padding: 6px;
+                    }
+                    table.mr-table tr.mr-subtotal td { background: #EBF5FB; font-weight: bold; }
+                    table.mr-table tr.mr-total td { background: #D6EAF8; font-weight: bold; }
+                    table.mr-table tr.mr-gross td { background: #FCF3CF; font-weight: bold; }
+                    table.mr-table tr.mr-cash td {
+                        background: #F7DC6F;
+                        font-weight: bold;
+                        border-top: 2px solid #333;
+                        border-bottom: 2px solid #333;
+                    }
+                    table.mr-table tr.mr-credit td.mr-amount { color: #C0392B; }
+                    table.mr-table td.mr-negative { color: #C0392B; }
+                    table.mr-table td.mr-indent { padding-left: 20px; }
+                    table.mr-table tr.mr-spacer td { border: 0; height: 8px; padding: 0; }
+                    @media print {
+                        body { background: #fff; }
+                        .mr-sidebar { display: none; }
+                        .mr-content { padding: 0; }
+                        .mr-table-wrap { max-height: none; overflow: visible; border: 0; }
+                        table.mr-table thead th { position: static; }
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="mr-layout">
+                    <aside class="mr-sidebar">
+                        <h1>Management Report</h1>
+                        <div class="mr-created">Created <t t-esc="created_on"/></div>
+                        <form method="get" action="/management-report">
+                            <label for="mr-year">Year:</label>
+                            <select id="mr-year" name="year" onchange="this.form.submit()">
+                                <t t-foreach="years" t-as="available_year">
+                                    <option t-att-value="available_year"
+                                            t-att-selected="'selected' if available_year == report['year'] else None">
+                                        <t t-esc="available_year"/>
+                                    </option>
+                                </t>
+                            </select>
+                            <label class="mr-check">
+                                <input type="checkbox" name="show_zero" value="1"
+                                       t-att-checked="'checked' if show_zero else None"/>
+                                Show zero lines
+                            </label>
+                            <button type="submit" class="mr-btn mr-btn-load">Load Report</button>
+                        </form>
+                        <t t-set="query_suffix" t-value="'&amp;show_zero=1' if show_zero else ''"/>
+                        <a class="mr-btn mr-btn-excel"
+                           t-att-href="'/management-report/excel?year=%s%s' % (report['year'], query_suffix)">
+                            Export to Excel
+                        </a>
+                        <a class="mr-btn mr-btn-pdf"
+                           t-att-href="'/management-report/pdf?year=%s%s' % (report['year'], query_suffix)">
+                            Export to PDF
+                        </a>
+                        <div class="mr-hint">
+                            Figures are calculated from posted journal entries.
+                            Use "Show zero lines" to display every configured report line.
+                        </div>
+                    </aside>
+
+                    <main class="mr-content">
+                        <div class="mr-top">
+                            <div>
+                                <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" class="mr-logo"/>
+                                <div class="mr-company"><t t-esc="company.name"/></div>
+                                <div t-foreach="report['address_lines']" t-as="address_line" class="mr-address">
+                                    <t t-esc="address_line"/>
+                                </div>
+                            </div>
+                            <div class="mr-title-block">
+                                <h2>Management Report</h2>
+                                <div class="mr-period"><t t-esc="report['period_label']"/></div>
+                                <div class="mr-note">Months covered: <t t-esc="len(report['months'])"/></div>
+                            </div>
+                        </div>
+
+                        <h3 class="mr-heading">
+                            MANAGEMENT REPORT <t t-esc="report['period_label']"/>
+                        </h3>
+
+                        <div class="mr-table-wrap">
+                            <table class="mr-table">
+                                <colgroup>
+                                    <col style="width: 230px;"/>
+                                    <col t-foreach="report['months']" t-as="month" style="width: 86px;"/>
+                                    <col style="width: 100px;"/>
+                                </colgroup>
+                                <thead>
+                                    <tr>
+                                        <th class="mr-label-head">PARTICULARS</th>
+                                        <th t-foreach="report['months']" t-as="month"><t t-esc="month['name']"/> <t t-esc="report['year']"/></th>
+                                        <th><t t-esc="report['year_total_label']"/></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="report['sections']" t-as="section">
+                                        <tr class="mr-section">
+                                            <td colspan="14"><t t-esc="section['name']"/></td>
+                                        </tr>
+                                        <t t-foreach="section['lines']" t-as="line">
+                                            <tr t-attf-class="mr-{{ line['kind'] }}">
+                                                <td t-attf-class="mr-label {{ 'mr-indent' if line['indent'] else '' }}">
+                                                    <t t-esc="line['name']"/>
+                                                </td>
+                                                <t t-foreach="line['cells']" t-as="cell">
+                                                    <td t-attf-class="mr-amount {{ 'mr-negative' if cell['negative'] else '' }}">
+                                                        <t t-esc="cell['display']"/>
+                                                    </td>
+                                                </t>
+                                                <td t-attf-class="mr-total-cell {{ 'mr-negative' if line['total_cell']['negative'] else '' }}">
+                                                    <t t-esc="line['total_cell']['display']"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        <tr class="mr-spacer"><td colspan="14"></td></tr>
+                                    </t>
+
+                                    <t t-foreach="report['summary']" t-as="line">
+                                        <tr t-attf-class="mr-{{ line['kind'] }}">
+                                            <td class="mr-label"><t t-esc="line['name']"/></td>
+                                            <t t-foreach="line['cells']" t-as="cell">
+                                                <td t-attf-class="mr-amount {{ 'mr-negative' if cell['negative'] else '' }}">
+                                                    <t t-esc="cell['display']"/>
+                                                </td>
+                                            </t>
+                                            <td t-attf-class="mr-total-cell {{ 'mr-negative' if line['total_cell']['negative'] else '' }}">
+                                                <t t-esc="line['total_cell']['display']"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </main>
+                </div>
+            </body>
+        </html>
+    </template>
+
+</odoo>

@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Collections analysis: liquidity accounts displayed line by line -->
+        <record id="line_collection_bank" model="mp.management.report.line">
+            <field name="name">BANK</field>
+            <field name="section">collections</field>
+            <field name="sequence">10</field>
+            <field name="account_codes">120001</field>
+            <field name="account_name_filter">Bank</field>
+        </record>
+        <record id="line_collection_cash" model="mp.management.report.line">
+            <field name="name">CASH ACCOUNT</field>
+            <field name="section">collections</field>
+            <field name="sequence">20</field>
+            <field name="account_codes">125001</field>
+            <field name="account_name_filter">CASH ACCOUNT</field>
+        </record>
+        <record id="line_collection_equity" model="mp.management.report.line">
+            <field name="name">EQUITY BANK</field>
+            <field name="section">collections</field>
+            <field name="sequence">30</field>
+            <field name="account_codes">120009</field>
+            <field name="account_name_filter">EQUITY BANK</field>
+        </record>
+        <record id="line_collection_mpesa" model="mp.management.report.line">
+            <field name="name">MPESA PAYBILL</field>
+            <field name="section">collections</field>
+            <field name="sequence">40</field>
+            <field name="account_codes">120005</field>
+            <field name="account_name_filter">MPESA PAYBILL</field>
+        </record>
+        <record id="line_collection_prime" model="mp.management.report.line">
+            <field name="name">PRIME BANK</field>
+            <field name="section">collections</field>
+            <field name="sequence">50</field>
+            <field name="account_codes">120006</field>
+            <field name="account_name_filter">PRIME BANK</field>
+        </record>
+
+        <!-- Expenses: names follow the legacy Mediearth management report -->
+        <record id="line_expense_accommodation" model="mp.management.report.line">
+            <field name="name">ACCOMODATION AND FOOD.</field>
+            <field name="section">expenses</field>
+            <field name="sequence">10</field>
+            <field name="account_codes">514200</field>
+            <field name="account_name_filter">Travel and subsistence</field>
+        </record>
+        <record id="line_expense_advertising" model="mp.management.report.line">
+            <field name="name">ADVERTISING AND MARKETING</field>
+            <field name="section">expenses</field>
+            <field name="sequence">20</field>
+            <field name="account_codes">510100</field>
+            <field name="account_name_filter">Marketing</field>
+        </record>
+        <record id="line_expense_audit" model="mp.management.report.line">
+            <field name="name">AUDIT FEES</field>
+            <field name="section">expenses</field>
+            <field name="sequence">30</field>
+            <field name="account_codes">513100</field>
+            <field name="account_name_filter">Auditing</field>
+        </record>
+        <record id="line_expense_bank" model="mp.management.report.line">
+            <field name="name">BANK FEES AND CHARGES</field>
+            <field name="section">expenses</field>
+            <field name="sequence">40</field>
+            <field name="account_codes">513800</field>
+            <field name="account_name_filter">Bank Charges</field>
+        </record>
+        <record id="line_expense_boda" model="mp.management.report.line">
+            <field name="name">BODA BODA</field>
+            <field name="section">expenses</field>
+            <field name="sequence">50</field>
+            <field name="account_codes">514202</field>
+            <field name="account_name_filter">Boda Boda</field>
+        </record>
+        <record id="line_expense_bookkeeping" model="mp.management.report.line">
+            <field name="name">BOOKKEEPING EXPENSE</field>
+            <field name="section">expenses</field>
+            <field name="sequence">60</field>
+            <field name="account_codes">513000</field>
+            <field name="account_name_filter">Accounting</field>
+        </record>
+        <record id="line_expense_cleaning" model="mp.management.report.line">
+            <field name="name">CLEANING &amp; CLEANING ITEMS</field>
+            <field name="section">expenses</field>
+            <field name="sequence">70</field>
+            <field name="account_codes">515001</field>
+            <field name="account_name_filter">Cleaning</field>
+        </record>
+        <record id="line_expense_consultancy" model="mp.management.report.line">
+            <field name="name">CONSULTANCY FEES</field>
+            <field name="section">expenses</field>
+            <field name="sequence">80</field>
+            <field name="account_codes">500115,513200</field>
+            <field name="account_name_filter">Consultancy</field>
+        </record>
+        <record id="line_expense_creditor" model="mp.management.report.line">
+            <field name="name">CREDITOR INVOICES</field>
+            <field name="section">expenses</field>
+            <field name="sequence">90</field>
+            <field name="account_codes">515003</field>
+            <field name="account_name_filter">Creditor Invoices</field>
+        </record>
+        <record id="line_expense_dental" model="mp.management.report.line">
+            <field name="name">DENTAL EXPENSE</field>
+            <field name="section">expenses</field>
+            <field name="sequence">100</field>
+            <field name="account_codes">500106</field>
+            <field name="account_name_filter">Dental Consumables</field>
+        </record>
+        <record id="line_expense_dental_lab" model="mp.management.report.line">
+            <field name="name">DENTAL LAB WORK</field>
+            <field name="section">expenses</field>
+            <field name="sequence">110</field>
+            <field name="account_codes">515004</field>
+            <field name="account_name_filter">Dental Lab Work</field>
+        </record>
+        <record id="line_expense_doctors" model="mp.management.report.line">
+            <field name="name">DOCTORS FEE</field>
+            <field name="section">expenses</field>
+            <field name="sequence">120</field>
+            <field name="account_codes">512801,512802</field>
+            <field name="account_name_filter">Doctor's Fees</field>
+        </record>
+        <record id="line_expense_donation" model="mp.management.report.line">
+            <field name="name">DONATION</field>
+            <field name="section">expenses</field>
+            <field name="sequence">130</field>
+            <field name="account_codes">513900</field>
+            <field name="account_name_filter">Donations</field>
+        </record>
+        <record id="line_expense_electricity" model="mp.management.report.line">
+            <field name="name">ELECTRICITY AND WATER BILL</field>
+            <field name="section">expenses</field>
+            <field name="sequence">140</field>
+            <field name="account_codes">511300</field>
+            <field name="account_name_filter">Light / heat and power</field>
+        </record>
+        <record id="line_expense_freight" model="mp.management.report.line">
+            <field name="name">FREIGHT EXPENSE</field>
+            <field name="section">expenses</field>
+            <field name="sequence">150</field>
+            <field name="account_codes">510600</field>
+            <field name="account_name_filter">Shipping</field>
+        </record>
+        <record id="line_expense_fuel" model="mp.management.report.line">
+            <field name="name">FUEL</field>
+            <field name="section">expenses</field>
+            <field name="sequence">160</field>
+            <field name="account_codes">511600</field>
+            <field name="account_name_filter">Car fuel</field>
+        </record>
+        <record id="line_expense_garments" model="mp.management.report.line">
+            <field name="name">GARMENTS</field>
+            <field name="section">expenses</field>
+            <field name="sequence">170</field>
+            <field name="account_codes">512401</field>
+            <field name="account_name_filter">Staff Uniform</field>
+        </record>
+        <record id="line_expense_general" model="mp.management.report.line">
+            <field name="name">GENERAL EXPENSE</field>
+            <field name="section">expenses</field>
+            <field name="sequence">180</field>
+            <field name="account_codes">511501</field>
+            <field name="account_name_filter">General Exps</field>
+        </record>
+        <record id="line_expense_insurance" model="mp.management.report.line">
+            <field name="name">INSURANCE EXPENSE</field>
+            <field name="section">expenses</field>
+            <field name="sequence">190</field>
+            <field name="account_codes">514100</field>
+            <field name="account_name_filter">Insurance</field>
+        </record>
+        <record id="line_expense_it" model="mp.management.report.line">
+            <field name="name">IT AND INTERNET EXPENSES</field>
+            <field name="section">expenses</field>
+            <field name="sequence">200</field>
+            <field name="account_codes">511301,511900</field>
+            <field name="account_name_filter">Internet</field>
+        </record>
+        <record id="line_expense_kitchen" model="mp.management.report.line">
+            <field name="name">KITCHEN EXPENSES</field>
+            <field name="section">expenses</field>
+            <field name="sequence">210</field>
+            <field name="account_codes">500117</field>
+            <field name="account_name_filter">Kitchen Expenses</field>
+        </record>
+        <record id="line_expense_kra" model="mp.management.report.line">
+            <field name="name">KRA EXPENSES</field>
+            <field name="section">expenses</field>
+            <field name="sequence">220</field>
+            <field name="account_codes">514300</field>
+            <field name="account_name_filter">Corporation tax expense</field>
+        </record>
+        <record id="line_expense_paye" model="mp.management.report.line">
+            <field name="name">KRA-P.A.Y.E</field>
+            <field name="section">expenses</field>
+            <field name="sequence">230</field>
+            <field name="account_codes">510901</field>
+            <field name="account_name_filter">PAYE</field>
+        </record>
+        <record id="line_expense_laboratory" model="mp.management.report.line">
+            <field name="name">LABORATORY</field>
+            <field name="section">expenses</field>
+            <field name="sequence">240</field>
+            <field name="account_codes">500107</field>
+            <field name="account_name_filter">Laboratory Consumables</field>
+        </record>
+        <record id="line_expense_laboratory_supplies" model="mp.management.report.line">
+            <field name="name">LABORATORY SUPPLIES</field>
+            <field name="section">expenses</field>
+            <field name="sequence">250</field>
+            <field name="account_codes">500113</field>
+            <field name="account_name_filter">Radiology Consumables</field>
+        </record>
+        <record id="line_expense_licenses" model="mp.management.report.line">
+            <field name="name">LICENSES</field>
+            <field name="section">expenses</field>
+            <field name="sequence">260</field>
+            <field name="account_codes">513202</field>
+            <field name="account_name_filter">Licence Fees</field>
+        </record>
+        <record id="line_expense_locum" model="mp.management.report.line">
+            <field name="name">LOCUM</field>
+            <field name="section">expenses</field>
+            <field name="sequence">270</field>
+            <field name="account_codes">513201</field>
+            <field name="account_name_filter">Locum</field>
+        </record>
+        <record id="line_expense_locum_lab" model="mp.management.report.line">
+            <field name="name">LOCUM FOR LAB</field>
+            <field name="section">expenses</field>
+            <field name="sequence">280</field>
+        </record>
+        <record id="line_expense_locum_nurse" model="mp.management.report.line">
+            <field name="name">LOCUM FOR NURSE</field>
+            <field name="section">expenses</field>
+            <field name="sequence">290</field>
+        </record>
+        <record id="line_expense_marketing" model="mp.management.report.line">
+            <field name="name">MARKETING EXPENSE</field>
+            <field name="section">expenses</field>
+            <field name="sequence">300</field>
+            <field name="account_codes">510200,510300</field>
+            <field name="account_name_filter">Exhibitions and events</field>
+        </record>
+        <record id="line_expense_meals" model="mp.management.report.line">
+            <field name="name">MEALS AND ENTERTAINMENT</field>
+            <field name="section">expenses</field>
+            <field name="sequence">310</field>
+            <field name="account_codes">514000</field>
+            <field name="account_name_filter">Entertaining</field>
+        </record>
+        <record id="line_expense_medical" model="mp.management.report.line">
+            <field name="name">MEDICAL SUPPLIES</field>
+            <field name="section">expenses</field>
+            <field name="sequence">320</field>
+            <field name="account_codes">500116</field>
+            <field name="account_name_filter">Medical Supplies</field>
+        </record>
+        <record id="line_expense_motor" model="mp.management.report.line">
+            <field name="name">MOTOR VEHICLE EXPENSE</field>
+            <field name="section">expenses</field>
+            <field name="sequence">330</field>
+            <field name="account_codes">511700</field>
+            <field name="account_name_filter">Car maintenance</field>
+        </record>
+        <record id="line_expense_nhif" model="mp.management.report.line">
+            <field name="name">NHIF</field>
+            <field name="section">expenses</field>
+            <field name="sequence">340</field>
+            <field name="account_codes">511002</field>
+            <field name="account_name_filter">Nhif</field>
+        </record>
+        <record id="line_expense_non_pharma" model="mp.management.report.line">
+            <field name="name">NON PHARMACEUTICALS</field>
+            <field name="section">expenses</field>
+            <field name="sequence">350</field>
+            <field name="account_codes">500108</field>
+            <field name="account_name_filter">General Items Consumables</field>
+        </record>
+        <record id="line_expense_nssf" model="mp.management.report.line">
+            <field name="name">NSSF</field>
+            <field name="section">expenses</field>
+            <field name="sequence">360</field>
+            <field name="account_codes">510911</field>
+            <field name="account_name_filter">NSSF</field>
+        </record>
+        <record id="line_expense_office" model="mp.management.report.line">
+            <field name="name">OFFICE SUPPLIES</field>
+            <field name="section">expenses</field>
+            <field name="sequence">370</field>
+            <field name="account_codes">512200</field>
+            <field name="account_name_filter">Office consumables</field>
+        </record>
+        <record id="line_expense_office_tea" model="mp.management.report.line">
+            <field name="name">OFFICE TEA AND ENTERTAINMENT</field>
+            <field name="section">expenses</field>
+            <field name="sequence">380</field>
+            <field name="account_codes">500110</field>
+            <field name="account_name_filter">Office Tea</field>
+        </record>
+        <record id="line_expense_outsourced" model="mp.management.report.line">
+            <field name="name">OUTSOURCED MEDICAL SERVICES-LAB,AMBULANCE.</field>
+            <field name="section">expenses</field>
+            <field name="sequence">390</field>
+            <field name="account_codes">510103</field>
+            <field name="account_name_filter">Outsourced Services</field>
+        </record>
+        <record id="line_expense_pantry" model="mp.management.report.line">
+            <field name="name">PANTRY</field>
+            <field name="section">expenses</field>
+            <field name="sequence">400</field>
+            <field name="account_codes">500118</field>
+            <field name="account_name_filter">Pantry</field>
+        </record>
+        <record id="line_expense_parking" model="mp.management.report.line">
+            <field name="name">PARKING ACCOUNT</field>
+            <field name="section">expenses</field>
+            <field name="sequence">410</field>
+            <field name="account_codes">515006</field>
+            <field name="account_name_filter">Parking Account</field>
+        </record>
+        <record id="line_expense_pharmacy" model="mp.management.report.line">
+            <field name="name">PHARMACY PURCHASES</field>
+            <field name="section">expenses</field>
+            <field name="sequence">420</field>
+            <field name="account_codes">515002</field>
+            <field name="account_name_filter">Pharmacy Purchases</field>
+        </record>
+        <record id="line_expense_printing" model="mp.management.report.line">
+            <field name="name">PRINTING AND STATIONARIES</field>
+            <field name="section">expenses</field>
+            <field name="sequence">430</field>
+            <field name="account_codes">512100</field>
+            <field name="account_name_filter">Printing</field>
+        </record>
+        <record id="line_expense_professional" model="mp.management.report.line">
+            <field name="name">PROFESSIONAL FEES</field>
+            <field name="section">expenses</field>
+            <field name="sequence">440</field>
+            <field name="account_codes">513300</field>
+            <field name="account_name_filter">Legal and professional charges</field>
+        </record>
+        <record id="line_expense_drugs" model="mp.management.report.line">
+            <field name="name">PURCHASE OF DRUGS</field>
+            <field name="section">expenses</field>
+            <field name="sequence">450</field>
+        </record>
+        <record id="line_expense_rent" model="mp.management.report.line">
+            <field name="name">RENT AND RATES</field>
+            <field name="section">expenses</field>
+            <field name="sequence">460</field>
+            <field name="account_codes">511200</field>
+            <field name="account_name_filter">Rent and rates</field>
+        </record>
+        <record id="line_expense_repairs" model="mp.management.report.line">
+            <field name="name">REPAIRS</field>
+            <field name="section">expenses</field>
+            <field name="sequence">470</field>
+            <field name="account_codes">511400</field>
+            <field name="account_name_filter">Repairs and maintenance</field>
+        </record>
+        <record id="line_expense_salaries" model="mp.management.report.line">
+            <field name="name">SALARIES AND WAGES</field>
+            <field name="section">expenses</field>
+            <field name="sequence">480</field>
+            <field name="account_name_filter">Salaries &amp; Wages</field>
+        </record>
+        <record id="line_expense_salary" model="mp.management.report.line">
+            <field name="name">SALARY</field>
+            <field name="section">expenses</field>
+            <field name="sequence">490</field>
+            <field name="account_codes">510900</field>
+            <field name="account_name_filter">Gross Salaries</field>
+        </record>
+        <record id="line_expense_sha" model="mp.management.report.line">
+            <field name="name">SHA EXPENSE</field>
+            <field name="section">expenses</field>
+            <field name="sequence">500</field>
+            <field name="account_codes">511001</field>
+            <field name="account_name_filter">SHA</field>
+        </record>
+        <record id="line_expense_staff_welfare" model="mp.management.report.line">
+            <field name="name">STAFF WELFARE</field>
+            <field name="section">expenses</field>
+            <field name="sequence">510</field>
+            <field name="account_codes">515007</field>
+            <field name="account_name_filter">Staff Welfare</field>
+        </record>
+        <record id="line_expense_suppliers_opening" model="mp.management.report.line">
+            <field name="name">SUPPLIERS OPENING BALANCES</field>
+            <field name="section">expenses</field>
+            <field name="sequence">520</field>
+            <field name="always_show" eval="True"/>
+        </record>
+        <record id="line_expense_telephone" model="mp.management.report.line">
+            <field name="name">TELEPHONE EXPENSE</field>
+            <field name="section">expenses</field>
+            <field name="sequence">530</field>
+            <field name="account_codes">511800</field>
+            <field name="account_name_filter">Telephone</field>
+        </record>
+        <record id="line_expense_transport" model="mp.management.report.line">
+            <field name="name">TRANSPORT</field>
+            <field name="section">expenses</field>
+            <field name="sequence">540</field>
+            <field name="account_codes">514201</field>
+            <field name="account_name_filter">Transport</field>
+        </record>
+        <record id="line_expense_waste" model="mp.management.report.line">
+            <field name="name">WASTE MANAGEMENT</field>
+            <field name="section">expenses</field>
+            <field name="sequence">550</field>
+            <field name="account_codes">515005</field>
+            <field name="account_name_filter">Waste Management</field>
+        </record>
+        <record id="line_expense_withholding" model="mp.management.report.line">
+            <field name="name">WITHHOLDING TAX</field>
+            <field name="section">expenses</field>
+            <field name="sequence">560</field>
+            <field name="account_codes">513501</field>
+            <field name="account_name_filter">Withholding Tax</field>
+        </record>
+
+    </data>
+</odoo>
